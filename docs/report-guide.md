@@ -30,4 +30,4 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/render_docs.py --check
 ```
 
-The validator checks published examples, schema and selected semantics. It does not run APK analysis, test containment, or contact a paid endpoint.
+Offline validation checks published examples, schema and selected semantics. Scheduled and manually dispatched production checks also read readiness and request an unsigned challenge. Neither uploads an APK, sends payment or tests containment.
