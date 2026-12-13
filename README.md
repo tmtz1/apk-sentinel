@@ -79,7 +79,7 @@ Representative report shape:
 
 The analyzer now uses a 125 MiB input ceiling and reports when bounded URL or indicator scans are truncated rather than silently presenting incomplete evidence. These limits are safety bounds, not a promise of complete APK coverage.
 
-This showcase does not claim that static analysis can prove an APK safe or malicious. Payment activation, public endpoint availability, private fixtures, customer data, and dynamic analysis remain separate launch or approval boundaries.
+This showcase does not claim that static analysis can prove an APK safe or malicious. The [paid API](docs/pricing.md) is in production. Check [readiness](https://api.willowbirdie.com/readyz) before use. Browser uploads, confidential submissions and dynamic analysis are outside scope.
 
 The public report uses a synthetic test APK. No customer samples, private APKs, credentials, or proprietary detection logic are included.
 

@@ -24,7 +24,7 @@ This page is a product security boundary, not a guarantee that every deployment 
 
 For `api.willowbirdie.com`, deletion deadlines, failure-retention windows, sample-metadata logging, data residency, and support response times have **not been reverified for current public use**. Ephemeral processing is a design intent, not a time-bound deletion guarantee. The current [availability record](product-status.json) therefore does not authorize private intake.
 
-Allowed evaluation material is limited to authorized synthetic/public fixtures after availability and terms are confirmed. Do not submit customer or confidential samples. Reopening requires a dated operator-backed retention/logging statement and verified success/failure cleanup; documentation changes do not satisfy that gate.
+Use only authorized, non-sensitive public or synthetic APKs with the production API. Do not submit private customer or confidential samples. Expanding intake beyond this scope requires a dated operator-backed retention/logging statement and verified success/failure cleanup; documentation changes do not satisfy that gate.
 
 ## Evidence
 

@@ -34,7 +34,7 @@ The report contains package identity, SDK metadata, permissions, exported compon
 
 ## Boundaries
 
-APK Sentinel is triage, not proof of benignness or maliciousness. It does not replace reverse engineering, threat intelligence, dynamic analysis, or incident response. Deployment availability, payment activation, pricing, retention, and customer intake are separate operational gates.
+APK Sentinel is triage, not proof of benignness or maliciousness. It does not replace reverse engineering, threat intelligence, dynamic analysis, or incident response. The [production API](pricing.md) accepts authorized, non-confidential APKs. HTTP 202 means queued; poll for the terminal outcome. Check [readiness](https://api.willowbirdie.com/readyz) and [data handling](security.md) before submitting.
 
 ## Public evidence
 

@@ -3,12 +3,12 @@
   "info": {
     "title": "APK Sentinel API",
     "version": "1.1.0",
-    "description": "Paid availability unverified; previous beta terms expired. Only the unpaid 402 exchange was live-observed. The report schema describes published artifacts. Paid admission/result routes require deployment reconciliation; see agent-api-contract.md."
+    "description": "Production static APK triage. Current terms: https://apk-sentinel.willowbirdie.com/product-status.json. This partial specification covers unsigned challenge inspection only. See the API guide for paid admission and asynchronous polling; do not generate a paid client from this subset."
   },
   "servers": [
     {
       "url": "https://api.willowbirdie.com",
-      "description": "Observed unpaid challenge endpoint; not a claim of current paid-service readiness."
+      "description": "Production API. Check /readyz before submitting."
     }
   ],
   "paths": {
@@ -16,10 +16,10 @@
       "post": {
         "summary": "Inspect unpaid x402 challenge (no payment or APK required)",
         "operationId": "inspectPaymentChallenge",
-        "description": "Only the unpaid response is verified. This intentionally incomplete live contract must not be used to generate a paid client.",
+        "description": "An empty unsigned request returns an x402 v2 challenge when admission is open. It does not submit an APK or settle a payment.",
         "responses": {
           "402": {
-            "description": "Payment challenge observed; does not establish renewed terms.",
+            "description": "Read PAYMENT-REQUIRED for the current offer. This is not a receipt.",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64 JSON x402 v2 payment challenge; inspect accepts rather than assuming historical values.",
@@ -35,6 +35,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "New admission unavailable. Do not send payment."
           }
         }
       }
@@ -86,5 +89,9 @@
         }
       }
     }
+  },
+  "externalDocs": {
+    "description": "Production API contract and verification limits",
+    "url": "https://apk-sentinel.willowbirdie.com/agent-api-contract/"
   }
 }
