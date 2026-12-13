@@ -37,8 +37,9 @@ def availability_summary(status, name):
     payment = status['payment']
     label = 'Availability: ' + status['status'] + '.'
     text = status['availability_note']
-    if status['status'] == 'limited-beta':
-        text += f" Current terms: `{payment['price_usdc']} USDC` (`{payment['atomic_amount']}` atomic units) via {payment['mechanism']} on {payment['network']} (`{payment['network_id']}`) through {payment['test_ends']}."
+    if status['status'] in ('production', 'limited-beta'):
+        duration = 'no expiration' if status['status'] == 'production' else f"through {payment['test_ends']}"
+        text += f" Current terms: `{payment['price_usdc']} USDC` (`{payment['atomic_amount']}` atomic units) via {payment['mechanism']} on {payment['network']} (`{payment['network_id']}`) {duration}."
     enabled = {'Browser upload': status['browser_upload'], 'General customer intake': status['general_customer_intake'], 'Customer support': status['customer_support']}
     text += ' ' + ' '.join(k + (': enabled.' if v else ': not enabled.') for k, v in enabled.items())
     if SUMMARIES[name]:

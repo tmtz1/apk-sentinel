@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "product": "APK Sentinel",
-  "status": "limited-beta",
+  "status": "production",
   "endpoint_publicly_callable": true,
   "endpoint": "https://api.willowbirdie.com/v1/apk/triage",
   "browser_upload": false,
@@ -12,20 +12,20 @@
     "mechanism": "x402 v2 exact",
     "network": "Base mainnet",
     "network_id": "eip155:8453",
-    "price_usdc": "0.02",
-    "atomic_amount": "20000",
-    "test_ends": "2026-12-12T01:00:38Z",
+    "price_usdc": "0.005",
+    "atomic_amount": "5000",
+    "test_ends": null,
     "terms_status": "current"
   },
-  "last_verified": "2026-11-12",
-  "reviewed_at": "2026-11-12T01:01:07Z",
-  "availability_note": "Limited paid agent/API beta activated 2026-11-12T01:00:38Z at 0.02 USDC per APK on Base mainnet, ending 2026-12-12T01:00:38Z. Public readiness and the unsigned 402 challenge were verified; the deployed synthetic pipeline and rollback were verified separately. No new paid settlement was performed at activation. Monitored support: admin@willowbirdie.com. Browser uploads and confidential/private-data intake are not enabled.",
+  "last_verified": "2026-12-13",
+  "reviewed_at": "2026-12-13T21:00:25Z",
+  "availability_note": "Paid API: 0.005 USDC per APK on Base mainnet, no expiration. Only submit APKs you are authorized to analyze. No browser uploads or confidential data. Support: admin@willowbirdie.com.",
   "observed_unpaid_challenge": {
-    "checked_at": "2026-11-12T01:01:07Z",
+    "checked_at": "2026-12-13T21:00:25Z",
     "http_status": 402,
     "network_id": "eip155:8453",
-    "atomic_amount": "20000",
+    "atomic_amount": "5000",
     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "scope": "Current empty unpaid POST only: network, amount, canonical asset and approved recipient matched. No payment signature, upload or settlement was submitted."
+    "scope": "Unsigned empty POST: Base network, canonical USDC and amount verified publicly; merchant matched configuration on loopback. No payment or settlement submitted."
   }
 }

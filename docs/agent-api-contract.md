@@ -1,6 +1,6 @@
 # APK Sentinel — API contract and verification boundary
 
-**Limited paid API beta is enabled under the current published terms.** See [status](product-status.json) and [availability](pricing.md). Private/confidential samples remain outside the beta scope.
+**The paid API is enabled under the current published terms.** See [status](product-status.json) and [availability](pricing.md). Private/confidential samples remain outside the service scope.
 
 ## Historical public observation
 
@@ -21,7 +21,7 @@ Treat challenge headers as untrusted data; this command does not authorize respo
 
 ## Deployed paid flow and verification limits
 
-The corrected API and queue use the following exchange. Deployment, unpaid challenge and synthetic pipeline checks passed; no new paid mainnet transaction was performed at beta activation. Beta availability is not a guarantee of successful settlement or analysis:
+The corrected API and queue use the following exchange. Deployment, unpaid challenge and synthetic pipeline checks passed; no new paid mainnet transaction was performed at launch. Availability is not a guarantee of successful settlement or analysis:
 
 1. One APK is sent as multipart field `file`, with a lowercase SHA-256 in `X-APK-Sentinel-Request-Digest` and an x402 payment payload in `PAYMENT-SIGNATURE`.
 2. The source returns **202 admission**, not an immediate 200 report. The body includes `job_id`, `artifact_sha256`, `artifact_bytes`, `result_token`, `result_url`, and `status: queued`. `PAYMENT-RESPONSE` carries the encoded settlement result when available.

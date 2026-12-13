@@ -27,6 +27,7 @@
     },
     "status": {
       "enum": [
+        "production",
         "limited-beta",
         "paused",
         "expired",
@@ -85,7 +86,7 @@
           "type": "string"
         },
         "test_ends": {
-          "type": "string",
+          "type": ["string", "null"],
           "format": "date-time"
         },
         "terms_status": {
