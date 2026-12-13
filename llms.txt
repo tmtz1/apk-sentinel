@@ -5,7 +5,7 @@
 ## Availability
 
 <!-- AVAILABILITY:START -->
-Availability: limited-beta. Limited paid agent/API beta activated 2026-11-12T01:00:38Z at 0.02 USDC per APK on Base mainnet, ending 2026-12-12T01:00:38Z. Public readiness and the unsigned 402 challenge were verified; the deployed synthetic pipeline and rollback were verified separately. No new paid settlement was performed at activation. Monitored support: admin@willowbirdie.com. Browser uploads and confidential/private-data intake are not enabled. Current terms: `0.02 USDC` (`20000` atomic units) via x402 v2 exact on Base mainnet (`eip155:8453`) through 2026-12-12T01:00:38Z. Browser upload: not enabled. General customer intake: not enabled. Customer support: enabled.
+Availability: production. Paid API: 0.005 USDC per APK on Base mainnet, no expiration. Only submit APKs you are authorized to analyze. No browser uploads or confidential data. Support: admin@willowbirdie.com. Current terms: `0.005 USDC` (`5000` atomic units) via x402 v2 exact on Base mainnet (`eip155:8453`) no expiration. Browser upload: not enabled. General customer intake: not enabled. Customer support: enabled.
 
 Canonical status: https://apk-sentinel.willowbirdie.com/product-status.json
 Availability explanation: https://apk-sentinel.willowbirdie.com/pricing/

@@ -30,8 +30,23 @@ def validate_status(status, published, now):
     for observed in [status['reviewed_at'], status['observed_unpaid_challenge']['checked_at']]:
         if parse_time(observed) > now:
             raise ValueError('Status observations must not be future-dated')
-    if status['status'] == 'limited-beta':
+    if status['last_verified'] > now.date().isoformat():
+        raise ValueError('Future verification date')
+    if status['status'] == 'production':
         payment = status['payment']
+        observed = status['observed_unpaid_challenge']
+        if not (status['endpoint_publicly_callable'] and payment['enabled'] and
+                payment['terms_status'] == 'current' and payment['test_ends'] is None and
+                payment['network'] == 'Base mainnet' and payment['mechanism'] == 'x402 v2 exact' and
+                payment['price_usdc'] == '0.005' and
+                payment['atomic_amount'] == observed['atomic_amount'] == '5000' and
+                payment['network_id'] == observed['network_id'] == 'eip155:8453' and
+                observed['asset'].lower() == '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913'):
+            raise ValueError('Production terms and observed Base USDC challenge must match')
+    elif status['status'] == 'limited-beta':
+        payment = status['payment']
+        if not payment['test_ends']:
+            raise ValueError('Timed offers require an expiry')
         if not status['endpoint_publicly_callable'] or payment['enabled'] is not True or payment['terms_status'] != 'current':
             raise ValueError('Active paid beta requires explicit current terms and availability')
         expiry = datetime.fromisoformat(payment['test_ends'].replace('Z', '+00:00'))
@@ -49,8 +64,8 @@ def validate_availability_text(text, status, name):
     for required in ['product-status.json', status['endpoint']]:
         if required not in text:
             raise ValueError(name + ' must cite ' + required)
-    if status['status'] == 'limited-beta':
-        for required in [status['payment']['price_usdc'], status['payment']['test_ends']]:
+    if status['status'] in ('production', 'limited-beta'):
+        for required in [status['payment']['price_usdc'], status['payment']['test_ends'] or 'no expiration']:
             if required not in text:
                 raise ValueError(name + ' omits current terms ' + required)
     else:
@@ -97,12 +112,46 @@ def validate_report(report):
             raise ValueError('Finding evidence is absent from its indicator category')
 
 
+def check_live(status, ready, challenge):
+    if (ready.get('pipeline_ready') is not True or ready.get('admission_open') is not True
+            or ready.get('mode') != 'cdp'):
+        raise ValueError('Paid pipeline unavailable')
+    offer, = challenge['accepts']
+    if not (challenge['x402Version'] == 2 and offer['scheme'] == 'exact' and
+            offer['network'] == status['payment']['network_id'] and
+            offer['asset'].lower() == status['observed_unpaid_challenge']['asset'].lower() and
+            offer['amount'] == status['payment']['atomic_amount']):
+        raise ValueError('Live challenge differs from published terms')
+
+
+def probe(status):
+    import base64
+    from urllib.request import Request, urlopen
+    from urllib.error import HTTPError
+    origin = 'https://api.willowbirdie.com'
+    if status['endpoint'] != origin + '/v1/apk/triage':
+        raise ValueError('Unexpected production endpoint')
+    with urlopen(origin + '/readyz', timeout=15) as response:
+        ready = json.load(response)
+    try:
+        with urlopen(Request(status['endpoint'], method='POST'), timeout=15):
+            raise ValueError('Expected unsigned 402 challenge')
+    except HTTPError as exc:
+        if exc.code != 402:
+            raise
+        check_live(status, ready, json.loads(base64.b64decode(exc.headers['payment-required'])))
+    print('Live readiness and unsigned production challenge: PASS')
+
+
 def main():
+    import sys
     now = datetime.now(timezone.utc)
     validate_status_bytes((ROOT / 'product-status.json').read_bytes(), (ROOT / 'docs/product-status.json').read_bytes())
     status = json.loads((ROOT / 'product-status.json').read_text())
     published = json.loads((ROOT / 'docs/product-status.json').read_text())
     validate_status(status, published, now)
+    if '--live' in sys.argv and status['status'] == 'production':
+        probe(status)
     for name in ['README.md', 'llms.txt', 'docs/llms.txt']:
         validate_availability_text((ROOT / name).read_text(), status, name)
     validate_observation(json.loads((ROOT / 'tests/fixtures/unpaid-402-observation.json').read_text()), now)
@@ -114,7 +163,7 @@ def main():
     if (ROOT / 'examples/apk-sentinel-sanitized-report.json').read_bytes() != (ROOT / 'docs/examples/apk-sentinel-sanitized-report.json').read_bytes():
         raise ValueError('Synthetic report copies disagree')
     print(f'Public schema, status copies, availability summaries, unpaid 402 observation and {len(paths)} report artifacts: PASS')
-    if status['status'] != 'limited-beta':
+    if status['status'] not in ('production', 'limited-beta'):
         print('AVAILABILITY WARNING: paid service is not currently verified; analyzer correctness was not tested')
 
 

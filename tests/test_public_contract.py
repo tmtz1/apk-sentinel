@@ -213,6 +213,33 @@ class UnpaidObservation(unittest.TestCase):
 
 
 class StatusHardening(unittest.TestCase):
+    def test_live_check_rejects_pause_or_wrong_price(self):
+        v = load_script('validate_public')
+        s = json.loads((ROOT / 'product-status.json').read_text())
+        ready = dict(pipeline_ready=True, admission_open=True, mode='cdp')
+        offer = dict(scheme='exact', network='eip155:8453', asset=s['observed_unpaid_challenge']['asset'], amount='5000')
+        challenge = dict(x402Version=2, accepts=[offer])
+        v.check_live(s, ready, challenge)
+        with self.assertRaises(ValueError):
+            v.check_live(s, dict(ready, admission_open=False), challenge)
+        offer['amount'] = '20000'
+        with self.assertRaises(ValueError):
+            v.check_live(s, ready, challenge)
+
+    def test_production_requires_exact_permanent_terms(self):
+        v = load_script('validate_public')
+        s = json.loads((ROOT / 'product-status.json').read_text())
+        s['status'] = 'production'
+        s['payment'].update(test_ends=None, price_usdc='0.005', atomic_amount='5000')
+        s['observed_unpaid_challenge']['atomic_amount'] = '5000'
+        now = anchor(s) + timedelta(days=60)
+        v.validate_status(s, copy.deepcopy(s), now)
+        for change in [dict(test_ends=stamp(now)), dict(enabled=False), dict(atomic_amount='20000'), dict(network_id='eip155:84532')]:
+            bad = copy.deepcopy(s)
+            bad['payment'].update(change)
+            with self.assertRaises(ValueError):
+                v.validate_status(bad, copy.deepcopy(bad), now)
+
     def test_current_record_and_format_enforcement(self):
         v = load_script('validate_public')
         status = json.loads((ROOT / 'product-status.json').read_text())

@@ -23,3 +23,6 @@ jobs:
         run: python scripts/validate_public.py
       - name: Generated human pages match sources
         run: python scripts/render_docs.py --check
+      - name: Verify production readiness and unsigned price (no payment)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python scripts/validate_public.py --live
